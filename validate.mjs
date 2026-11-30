@@ -13,6 +13,21 @@ const files = fs
 
 const errors = []
 
+function periksaSumber(file, label, sumber) {
+  if (
+    typeof sumber?.url !== "string" ||
+    !/^https?:\/\//i.test(sumber.url.trim())
+  ) {
+    errors.push(`${file} (${label}): "url" wajib berupa URL http/https`)
+  }
+
+  if (typeof sumber?.hash !== "string" || !hashPattern.test(sumber.hash)) {
+    errors.push(
+      `${file} (${label}): "hash" harus "sha256:<64 karakter hex>"`,
+    )
+  }
+}
+
 for (const file of files) {
   let manifest
 
@@ -32,19 +47,32 @@ for (const file of files) {
     errors.push(`${file}: field "version" wajib diisi`)
   }
 
-  if (
-    typeof manifest.url !== "string" ||
-    !/^https?:\/\//i.test(manifest.url.trim())
-  ) {
-    errors.push(`${file}: field "url" wajib berupa URL http/https`)
+  const punyaSumberTopLevel =
+    manifest.url !== undefined || manifest.hash !== undefined
+  const arsitektur =
+    manifest.architecture && typeof manifest.architecture === "object"
+      ? manifest.architecture
+      : {}
+
+  const daftarArsitektur = Object.entries(arsitektur).filter(
+    ([, nilai]) => nilai && typeof nilai === "object",
+  )
+
+  if (!punyaSumberTopLevel && daftarArsitektur.length === 0) {
+    errors.push(`${file}: tidak ada sumber unduhan (url/hash) ditemukan`)
   }
 
-  if (typeof manifest.hash !== "string" || !hashPattern.test(manifest.hash)) {
-    errors.push(`${file}: field "hash" harus "sha256:<64 karakter hex>"`)
+  if (punyaSumberTopLevel) {
+    periksaSumber(file, "url/hash", manifest)
+  }
+
+  for (const [nama, nilai] of daftarArsitektur) {
+    periksaSumber(file, `architecture.${nama}`, nilai)
   }
 
   const hasBin = manifest.bin !== undefined && manifest.bin !== null
-  const hasShortcuts = Array.isArray(manifest.shortcuts) && manifest.shortcuts.length > 0
+  const hasShortcuts =
+    Array.isArray(manifest.shortcuts) && manifest.shortcuts.length > 0
   if (!hasBin && !hasShortcuts) {
     errors.push(`${file}: harus punya "bin" atau "shortcuts"`)
   }

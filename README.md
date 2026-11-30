@@ -9,7 +9,8 @@ tunggal, bukan mesin multi-user.
 
 ## Status
 
-Tahap **Phase 0**. Belum ada manifest yang dipublikasikan.
+Tahap **Phase 1**. Manifest pertama: `filebrowser` versi `2.63.23`, dengan URL
+dan SHA256 dari rilis resmi GitHub.
 
 ## Menambah bucket
 
@@ -17,11 +18,8 @@ Tahap **Phase 0**. Belum ada manifest yang dipublikasikan.
 scoop bucket add scoop-manager https://github.com/Petruk-code/Scoop-bucket
 ```
 
-Untuk pengembangan lokal, arahkan ke folder ini:
-
-```powershell
-scoop bucket add scoop-manager "C:\Users\samsung\Projek\Tools Windows\Scoop-bucket"
-```
+Scoop menerima URL Git, bukan path folder lokal. Untuk menguji perubahan,
+push ke remote lalu jalankan perintah di atas lagi (atau `scoop update scoop-manager`).
 
 Cek bucket yang terdaftar:
 
@@ -64,9 +62,12 @@ scoop update *
    | Field | Keterangan |
    |---|---|
    | `version` | Versi aplikasi, mis. `1.2.3` |
-   | `url` | URL unduhan resmi (http/https) |
-   | `hash` | `sha256:` + 64 karakter hex dari artefak asli |
+   | `url` + `hash` | URL unduhan resmi dan `sha256:` + 64 hex, baik di root maupun di tiap `architecture` |
    | `bin` atau `shortcuts` | Minimal salah satu harus ada |
+
+   Untuk aplikasi dengan beberapa arsitektur, gunakan `architecture` berisi
+   `32bit`, `64bit`, dan/atau `arm64`, masing-masing dengan `url` dan `hash`.
+   Lihat `filebrowser.json` sebagai contoh.
 
    Cara cepat menghitung hash:
 
@@ -100,12 +101,9 @@ Scoop-bucket/
 ├── README.md                file ini
 ├── _template.json.example   template manifest (diabaikan validator)
 ├── validate.mjs             validator manifest
+├── filebrowser.json         manifest pertama
 └── .gitignore
 ```
 
-Nanti setelah manifest ditambahkan, strukturnya menjadi:
-
-```text
-Scoop-bucket/
-└── <nama-aplikasi>.json     satu file per aplikasi, di root repo
-```
+Manifests selalu berada di root repo karena `scoop bucket add` membaca JSON
+dari direktori tersebut. Satu file untuk satu aplikasi.
