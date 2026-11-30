@@ -10,8 +10,8 @@ tunggal, bukan mesin multi-user.
 ## Status
 
 Tahap **Phase 1**. Manifest: `filebrowser` `2.63.23`, `drawio` `32.7.4`,
-`modorganizer2` `2.5.2`, dan `sparkle-custom` `2.26.1`. Semuanya memakai URL dan
-SHA256 dari rilis GitHub resmi/publik.
+`modorganizer2` `2.5.2`, `sparkle-custom` `2.26.1`, dan `scoop-manager` `0.1.0`.
+Semuanya memakai URL dan SHA256 dari rilis GitHub resmi/publik.
 
 ## Menambah bucket
 
@@ -106,6 +106,7 @@ Scoop-bucket/
 ├── drawio.json              manifest draw.io
 ├── modorganizer2.json       manifest Mod Organizer 2
 ├── sparkle-custom.json      manifest Sparkle build kustom
+├── scoop-manager.json       manifest Scoop Manager
 └── .gitignore
 ```
 
