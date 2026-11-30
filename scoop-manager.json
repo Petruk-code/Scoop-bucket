@@ -1,12 +1,12 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Desktop UI for managing Windows applications with Scoop",
     "homepage": "https://github.com/Petruk-code/Scoop-Manager",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Petruk-code/Scoop-Manager/releases/download/0.1.0/scoop-manager-0.1.0-win-x64.zip",
-            "hash": "sha256:f6e5b5518cb8bfa2d355ff738ab5cca927acf5bcc7aad71e3cc18c448f3277f9"
+            "url": "https://github.com/Petruk-code/Scoop-Manager/releases/download/0.1.1/scoop-manager-0.1.1-win-x64.zip",
+            "hash": "sha256:2b296da33a3e43b7ae7c335e3a68da5ec468f7190dbec0e9af5450e7fbd83bb1"
         }
     },
     "bin": [
