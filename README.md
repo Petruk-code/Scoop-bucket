@@ -9,8 +9,8 @@ tunggal, bukan mesin multi-user.
 
 ## Status
 
-Tahap **Phase 1**. Manifest: `filebrowser` `2.63.23` dan `drawio` `32.7.4`.
-Keduanya memakai URL dan SHA256 dari rilis resmi GitHub.
+Tahap **Phase 1**. Manifest: `filebrowser` `2.63.23`, `drawio` `32.7.4`, dan
+`modorganizer2` `2.5.2`. Semuanya memakai URL dan SHA256 dari rilis resmi GitHub.
 
 ## Menambah bucket
 
@@ -103,6 +103,7 @@ Scoop-bucket/
 ├── validate.mjs             validator manifest
 ├── filebrowser.json         manifest File Browser
 ├── drawio.json              manifest draw.io
+├── modorganizer2.json       manifest Mod Organizer 2
 └── .gitignore
 ```
 
