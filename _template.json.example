@@ -1,0 +1,9 @@
+{
+  "version": "1.2.3",
+  "url": "https://contoh.test/app-1.2.3.zip",
+  "hash": "sha256:[[GANTI_DENGAN_HASH_SHA256_ASLI_64_KARAKTER]]",
+  "extractor": "zip",
+  "bin": "app.exe",
+  "shortcuts": [["app.exe", "Nama App"]],
+  "persist": "config"
+}
