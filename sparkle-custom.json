@@ -1,0 +1,31 @@
+{
+    "version": "2.26.1",
+    "description": "Custom Sparkle build with the Clean Uninstall Autodesk tweak",
+    "homepage": "https://github.com/Petruk-code/Sparkle-Releases",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Petruk-code/Sparkle-Releases/releases/download/2.26.1/sparkle-2.26.1-win.zip",
+            "hash": "sha256:efac5fb66dabfa30ca72880c39eba7557844fd5fd0dcc06ecf3be98d58534121"
+        }
+    },
+    "bin": "sparkle.exe",
+    "shortcuts": [
+        [
+            "sparkle.exe",
+            "Sparkle Custom"
+        ]
+    ],
+    "notes": "Build kustom dengan tweak Clean Uninstall Autodesk (irreversible). Sumber GPL tersedia sebagai sparkle-2.26.1-source.zip di halaman rilis yang sama.",
+    "checkver": {
+        "github": "https://github.com/Petruk-code/Sparkle-Releases",
+        "regex": "^([\\d.]+)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Petruk-code/Sparkle-Releases/releases/download/$version/sparkle-$version-win.zip"
+            }
+        }
+    }
+}
