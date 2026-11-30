@@ -10,7 +10,7 @@ tunggal, bukan mesin multi-user.
 ## Status
 
 Tahap **Phase 1**. Manifest: `filebrowser` `2.63.23`, `drawio` `32.7.4`,
-`modorganizer2` `2.5.2`, `sparkle-custom` `2.26.1`, dan `scoop-manager` `0.1.2`.
+`modorganizer2` `2.5.2`, `sparkle-custom` `2.26.1`, dan `scoop-manager` `0.1.3`.
 Semuanya memakai URL dan SHA256 dari rilis GitHub resmi/publik.
 
 ## Menambah bucket
